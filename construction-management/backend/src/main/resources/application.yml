@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: construction-management
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/construction_db
+    username: construction_user
+    password: construction_pass
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+  security:
+    user:
+      name: admin
+      password: admin
+
+server:
+  port: 8081
+  error:
+    include-message: always
+    include-stacktrace: on_param
+
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.construction.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    default-fetch-size: 100
+    default-statement-timeout: 30
+
+logging:
+  level:
+    com.construction: DEBUG
+    com.construction.mapper: TRACE
+    org.springframework.security: DEBUG
+
+app:
+  jwt:
+    secret: your-secret-key-change-this-in-production-min-256-bits-long
+    expiration: 86400000 # 24 hours in milliseconds
+
+  upload:
+    photos-dir: ./uploads/photos
+    drawings-dir: ./uploads/drawings
